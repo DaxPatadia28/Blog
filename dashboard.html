@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-box">B</div>
+                <span>Blog</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="account.html" class="nav-link">
+                        <i class="fas fa-user"></i> Account
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="container">
+                <h1>Welcome to Blog</h1>
+                <p>Discover amazing stories and share your thoughts with the community</p>
+            </div>
+        </section>
+
+        <!-- Carousel Section -->
+        <section class="carousel-section">
+            <div class="container">
+                <h2>Featured Blogs</h2>
+                <div class="carousel" id="featuredCarousel">
+                    <div class="carousel-container">
+                        <div class="carousel-slide active">
+                            <div class="carousel-content">
+                                <h3>Getting Started with Web Development</h3>
+                                <p>Learn the fundamentals of HTML, CSS, and JavaScript to build amazing websites.</p>
+                                <button class="btn btn-primary">Read More</button>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="carousel-content">
+                                <h3>Modern JavaScript Best Practices</h3>
+                                <p>Discover the latest JavaScript features and how to use them effectively.</p>
+                                <button class="btn btn-primary">Read More</button>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="carousel-content">
+                                <h3>Building Responsive Designs</h3>
+                                <p>Create beautiful, responsive websites that work on all devices.</p>
+                                <button class="btn btn-primary">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid">
+            <div class="container">
+                <div class="grid-row">
+                    <!-- Users Section -->
+                    <div class="grid-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-users"></i> Registered Users</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="users-list" id="usersList">
+                                    <!-- Users will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Blog Section -->
+                    <div class="grid-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-plus-circle"></i> Create New Blog</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Share your thoughts and experiences with the community</p>
+                                <button class="btn btn-success btn-full" onclick="window.location.href='account.html'">
+                                    <i class="fas fa-edit"></i> Create Blog
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blogs Section -->
+                <div class="blogs-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-newspaper"></i> All Blogs</h2>
+                        <div class="section-actions">
+                            <select id="sortBlogs" class="form-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="title">Sort by Title</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="blogs-grid" id="blogsGrid">
+                        <!-- Blogs will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Blog</h4>
+                    <p>Connecting people through stories and experiences</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@blog.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

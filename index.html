@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .landing-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #E67514;
+            color: #212121;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .logo-container {
+            margin-bottom: 30px;
+        }
+        
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            background: #212121;
+            color: #E67514;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 20px rgba(33, 33, 33, 0.3);
+        }
+        
+        .landing-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #212121;
+        }
+        
+        .landing-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            color: #212121;
+        }
+        
+        .landing-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .landing-btn {
+            padding: 15px 30px;
+            border: 2px solid #212121;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .landing-btn.primary {
+            background: #212121;
+            color: #E67514;
+        }
+        
+        .landing-btn.secondary {
+            background: transparent;
+            color: #212121;
+        }
+        
+        .landing-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(33, 33, 33, 0.3);
+        }
+        
+        .landing-btn.primary:hover {
+            background: #2a2a2a;
+        }
+        
+        .landing-btn.secondary:hover {
+            background: rgba(33, 33, 33, 0.1);
+        }
+        
+        .loading {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            color: #212121;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(33, 33, 33, 0.3);
+            border-radius: 50%;
+            border-top-color: #212121;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .landing-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .landing-content p {
+                font-size: 1.1rem;
+            }
+            
+            .landing-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .landing-btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="landing-content">
+            <div class="logo-container">
+                <div class="logo-box">B</div>
+                <h1>Blog</h1>
+            </div>
+            <p>Connect with writers, share your stories, and discover amazing content from around the world.</p>
+            
+            <div class="landing-buttons">
+                <a href="login.html" class="landing-btn primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Get Started
+                </a>
+                <a href="about.html" class="landing-btn secondary">
+                    <i class="fas fa-info-circle"></i>
+                    Learn More
+                </a>
+            </div>
+            
+            <div class="loading" id="loadingMessage">
+                <div class="spinner"></div>
+                Checking authentication...
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check authentication status and redirect accordingly
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                if (isAuthenticated()) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Hide loading message and show buttons
+                    document.getElementById('loadingMessage').style.display = 'none';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

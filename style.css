@@ -1,0 +1,88 @@
+body {
+    background-color: #212121;
+}
+
+.login-container {
+    max-width: 350px;
+    margin: 60px auto;
+    padding: 2rem 1.5rem;
+    border: 1px solid #E67514;
+    border-radius: 8px;
+    background: #212121;
+    box-shadow: 0 2px 8px rgba(230, 117, 20, 0.2);
+    text-align: center;
+    color: #E67514;
+}
+
+.login-container h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    color: #E67514;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.97rem;
+    color: #E67514;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #E67514;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background: #212121;
+    color: #E67514;
+}
+
+.form-group input::placeholder {
+    color: rgba(230, 117, 20, 0.6);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 0.6rem;
+    background: #E67514;
+    color: #212121;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+    font-weight: bold;
+}
+
+button[type="submit"]:hover {
+    background: #d46912;
+}
+
+.links {
+    margin-top: 1.2rem;
+    font-size: 0.97rem;
+}
+
+.links a {
+    color: #E67514;
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+    color: #d46912;
+}
+
+.error-message {
+    color: #E67514;
+    margin-top: 0.7rem;
+    font-size: 0.97rem;
+    min-height: 1.2em;
+}
